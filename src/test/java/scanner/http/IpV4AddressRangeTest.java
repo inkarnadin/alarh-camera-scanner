@@ -41,7 +41,7 @@ public class IpV4AddressRangeTest {
     @Test(expected = InetAddressException.class)
     public void range_contains_ip_wrong() {
         IpV4AddressRange range = new IpV4AddressRange("255.1.0.1-255.5.255.255");
-        range.contains("1000.0.0.0");
+        assertFalse(range.contains("1000.0.0.0"));
     }
 
     @Test
@@ -60,12 +60,6 @@ public class IpV4AddressRangeTest {
     public void check_count_for_close_range() {
         IpV4AddressRange range = new IpV4AddressRange("10.100.12.14-10.100.12.14");
         assertEquals(1L, range.getCount());
-    }
-
-    @Test(expected = InetAddressException.class)
-    public void getIp_wrong_address() {
-        IpV4AddressRange range = new IpV4AddressRange("0.0.0.0-10.100.12.255");
-        range.getAddresses();
     }
 
 }

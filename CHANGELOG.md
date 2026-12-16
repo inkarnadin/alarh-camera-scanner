@@ -3,11 +3,23 @@ All notable changes to this project will be documented in this file.
 
 ## [UNRELEASED]
 
+###
+- Added flag `-repeat` for manual enabled repeatable algorithm (disabled by default).
+- Added an error message if an empty response body was received on the socket.
+
 ### Changed
-- Increase timeout of request get camera configuration via CVE vulnerability.
+- Significantly improved scanning and unlocking performance.
+- Increased response time during range scan.
+- Increased response time during get camera configuration via CVE vulnerability.
+- Optimized using data structures.
+- Changed counting, receiving and displaying the execution time of some actions.
+- The alternative path is only checked if a 404 error is returned.
+- Changed log info format.
+- Disabled repeat checking by default (_deprecated_). 
 
 ### Fixed
 - Fixed wrong repeat checking algorithm.
+- Fixed wrong range counting.
 
 ### Removed
 - Removed deprecated functionality.
@@ -21,8 +33,8 @@ All notable changes to this project will be documented in this file.
 - Changed result output camera file: camera.txt to hosts.txt.
 - The process of working from a range of addresses has been optimized - the application consumes much less memory now.
 - The limit on the maximum number of addresses during processing has been removed.
-- Improve repeat checking algorithm.
-- Improve range scanning algorithm.
+- Improved repeat checking algorithm.
+- Improved range scanning algorithm.
 
 ### Removed
 - Removed report module (_deprecated_).
