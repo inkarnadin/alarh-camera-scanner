@@ -11,11 +11,13 @@ public class Main {
         System.out.println("Started...");
 
         Preferences.configure(args);
-        RecoveryManager.recover();
+
+        // issue #9
+        //RecoveryManager.recover();
 
         new Runner().run();
 
-        RecoveryManager.dropBackup();
+        //RecoveryManager.dropBackup();
 
         System.out.println("Ended...");
         System.exit(0);
